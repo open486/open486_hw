@@ -2,15 +2,18 @@
 
 KiCad 9 designs of the add-on boards for **open486**, a 486-class PC on the Digilent Arty A7-100T
 ([open486_fpga](https://github.com/open486/open486_fpga)). Each folder holds the KiCad project (schematic and board),
-a PDF of the schematic, renders of both sides, and the Gerber and drill files that were sent for manufacture.
+a PDF of the schematic, renders of both sides, the Gerber and drill files that were sent for manufacture, and a
+bill of materials (`*-BOM.csv` next to the Gerbers: references, values, footprints and quantities; no manufacturer
+part numbers yet).
 
 ## VGA + USB + SD extension board (`PMOD VGA_WITH_USB_AND_SD`, rev 1)
 
 Plugs into the Arty's Pmod headers and gives the PC its video output, USB ports and SD card:
 
-- **VGA**: a DE-15 (HD15) socket, driven through resistor-network DACs;
+- **VGA**: a DE-15 (HD15) socket; the red, green and blue signals go through two 74ALVC245 buffers into
+  resistor-ladder DACs;
 - **USB**: two stacked USB-A ports for the keyboard, mouse or gamepad (low-speed USB host in the FPGA), with
-  USBLC6-4 ESD protection; 5 V for them from TPS61220 / TPS61222 boost converters;
+  USBLC6-4 ESD protection; 5 V for them from a TPS61222 boost converter;
 - **micro SD card** socket: the PC's hard disk and CD-ROM images (4-bit SD bus).
 
 FPGA build define: `EXTBOARD` (pins in `hw/constraints/arty_extboard.xdc` of open486_fpga).
